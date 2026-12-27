@@ -165,14 +165,14 @@ ${inner}
 }
 
 // Đầu trang chi tiết: tiêu đề hai dòng, ảnh tách nền (cut) hoặc ảnh có khung (framed)
-function pageHero({ eyebrow, l1, l2, sub, note, intro, buttons = '', img, alt, kind = 'cut', w, h }) {
+function pageHero({ eyebrow, l1, l2, sub, note, intro, buttons = '', img, alt, kind = 'cut', w, h, oneLine = false }) {
   const pic = !img ? '' : kind === 'cut'
     ? `<div class="cut"><img src="assets/img/${img}" alt="${alt}" width="${w}" height="${h}"></div>`
     : `<div class="framed"><img src="assets/img/${img}" alt="${alt}" width="${w}" height="${h}"></div>`;
   return `<section class="page-hero on-navy${img ? '' : ' noimg'}"><div class="col">
   <div class="txt">
     <span class="eyebrow">${eyebrow}</span>
-    <h1 class="big2">${l1} <span>${l2}</span></h1>
+    <h1 class="big2${oneLine ? ' one' : ''}">${l1} <span>${l2}</span></h1>
     ${sub ? `<p class="sub-title">${sub}</p>` : ''}
     ${note ? `<p class="hero-note">${note}</p>` : ''}
     <p class="intro">${intro}</p>
@@ -596,7 +596,7 @@ const contact = {
   body: `
 ${pageHero({ eyebrow: 'Kết nối với tôi', l1: 'Liên', l2: 'hệ',
   intro: 'Anh chị muốn trao đổi về một chương trình cho đội ngũ, một buổi chia sẻ, hay đơn giản là kết nối và học hỏi cùng nhau, cứ nhắn cho tôi.',
-  buttons: `<a class="btn btn-o" href="#ho-so">Nhận hồ sơ năng lực</a>`, img: 'tach-nen-chap-tay.webp', alt: 'Nguyễn Minh Thắng', w: 591, h: 1300 })}
+  buttons: `<a class="btn btn-o" href="#ho-so">Nhận hồ sơ năng lực</a>`, img: 'tach-nen-chap-tay.webp', alt: 'Nguyễn Minh Thắng', w: 591, h: 1300, oneLine: true })}
 
 <section class="band band-cream"><div class="col narrow stack g28">
   <div class="ways rv">

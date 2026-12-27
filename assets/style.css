@@ -67,6 +67,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .on-navy .eyebrow{color:var(--orange)}
 .big2{font:800 clamp(50px,7.6vw,100px)/1.06 var(--display);text-transform:uppercase;letter-spacing:-.005em;color:var(--navy)}
 .big2 span{display:block;color:var(--orange)}
+.big2.one span{display:inline}
 .on-navy .big2{color:#fff}
 .mid2{font:800 clamp(38px,5vw,60px)/1.08 var(--display);text-transform:uppercase;color:var(--navy)}
 .mid2 span{color:var(--orange)}
