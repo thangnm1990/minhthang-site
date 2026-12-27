@@ -14,6 +14,17 @@
   // dải thông báo hết hạn thì ẩn
   document.querySelectorAll('[data-until]').forEach(function(a){ if(Date.now()>Date.parse(a.getAttribute('data-until'))) a.hidden=true; });
 
+  // nút dẫn tới thẻ có thể mở (ví dụ thẻ mời cà phê): cuộn tới và tự mở
+  function openCard(id){ var d=document.getElementById(id); if(d&&d.tagName==='DETAILS'){ d.open=true; } return d; }
+  document.querySelectorAll('[data-open]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var d=openCard(a.getAttribute('data-open')); if(!d) return;
+      e.preventDefault(); d.scrollIntoView({behavior:'smooth',block:'start'});
+      if(history.replaceState) history.replaceState(null,'','#'+d.id);
+    });
+  });
+  if(location.hash) openCard(location.hash.slice(1));
+
   // nút chép
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
