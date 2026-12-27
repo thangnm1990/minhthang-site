@@ -589,6 +589,29 @@ ${pageHero({ eyebrow: 'Chia sẻ về AI và nghề đào tạo', l1: 'Tài', l2
 /* ============ LIÊN HỆ ============ */
 const subject = encodeURIComponent('Nhận hồ sơ năng lực');
 const mailBody = encodeURIComponent('Họ tên:\nSố điện thoại:\nTổ chức:\nVấn đề cần kết nối (mời đào tạo / mời làm diễn giả / khai vấn / khác):\nMô tả thêm:\n');
+/* Mời cà phê: thẻ bấm mới mở, chọn mức bằng nút radio (không cần JS). Mã VietQR là ảnh tĩnh assets/img/qr-cam-on-*.svg */
+const CAFE = { bank: 'Techcombank', name: 'NGUYEN MINH THANG', account: '19032057012013' };
+const CAFE_OPTS = [
+  { id: '50000', label: 'Một ly cà phê', price: '50.000đ', note: 'Cafe Minh Thang' },
+  { id: '100000', label: 'Một bữa trưa', price: '100.000đ', note: 'Bua trua Minh Thang' },
+  { id: '200000', label: 'Một cuốn sách', price: '200.000đ', note: 'Sach Minh Thang' },
+  { id: 'tuy-chon', label: 'Tự chọn số tiền', price: '', note: '' },
+];
+const cafeBox = `<details class="cafe rv">
+    <summary><span><small>Lời cảm ơn</small><b>Mời Thắng một ly cà phê</b></span><i aria-hidden="true"></i></summary>
+    <div class="cafe-body">
+      <p>Nếu anh chị đã tham gia một buổi chia sẻ miễn phí và muốn gửi lời cảm ơn, anh chị chọn một mức bên dưới. Hoàn toàn tự nguyện, không mở khóa thêm điều gì.</p>
+      <div class="cafe-pick">
+        ${CAFE_OPTS.map((o, i) => `<input type="radio" name="cafe" id="cafe-${i}" class="cafe-r"${i === 0 ? ' checked' : ''}>`).join('')}
+        <div class="cafe-tabs">${CAFE_OPTS.map((o, i) => `<label for="cafe-${i}"><b>${o.label}</b>${o.price ? `<span>${o.price}</span>` : ''}</label>`).join('')}</div>
+        ${CAFE_OPTS.map((o, i) => `<div class="cafe-panel p${i}">
+          <img src="assets/img/qr-cam-on-${o.id}.svg" alt="Mã VietQR ${o.label}${o.price ? ', ' + o.price : ''}" width="220" height="220" loading="lazy">
+          <ul><li>Ngân hàng: <b>${CAFE.bank}</b></li><li>Chủ tài khoản: <b>${CAFE.name}</b></li><li>Số tài khoản: <b>${CAFE.account}</b></li>${o.note ? `<li>Nội dung: <b>${o.note}</b></li>` : '<li>Anh chị nhập số tiền tùy ý trong ứng dụng ngân hàng.</li>'}</ul>
+        </div>`).join('')}
+      </div>
+      <p class="cafe-thanks">Cảm ơn anh chị đã trân trọng buổi chia sẻ.</p>
+    </div>
+  </details>`;
 const contact = {
   title: 'Liên hệ · Nguyễn Minh Thắng',
   desc: 'Liên hệ Nguyễn Minh Thắng: email, LinkedIn, đặt lịch khai vấn, nhận hồ sơ năng lực.',
@@ -605,6 +628,7 @@ ${pageHero({ eyebrow: 'Kết nối với tôi', l1: 'Liên', l2: 'hệ',
     <div><small>Fanpage Facebook</small><b><a href="${C.fanpage}" target="_blank" rel="noopener">Theo dõi trên Facebook ↗</a></b></div>
     <div><small>Nhóm cộng đồng Zalo</small><b><a href="${C.zalo}" target="_blank" rel="noopener">Tham gia nhóm Zalo ↗</a></b></div>
   </div>
+  ${cafeBox}
   <div class="profile-box rv" id="ho-so">
     <h2>Nhận hồ sơ <span>năng lực</span></h2>
     <p>Gửi email đến <strong>${C.email}</strong> với tiêu đề <strong>"Nhận hồ sơ năng lực"</strong>, kèm các thông tin:</p>
