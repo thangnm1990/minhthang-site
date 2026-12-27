@@ -597,7 +597,7 @@ const CAFE_OPTS = [
   { id: '200000', label: 'Một cuốn sách', price: '200.000đ', note: 'Sach Minh Thang' },
   { id: 'tuy-chon', label: 'Tự chọn số tiền', price: '', note: '' },
 ];
-const cafeBox = `<details class="cafe rv">
+const cafeBox = `<details class="cafe rv" id="cam-on">
     <summary><span><small>Lời cảm ơn</small><b>Mời Thắng một ly cà phê</b></span><i aria-hidden="true"></i></summary>
     <div class="cafe-body">
       <p>Nếu anh chị đã tham gia một buổi chia sẻ miễn phí và muốn gửi lời cảm ơn, anh chị chọn một mức bên dưới. Hoàn toàn tự nguyện, không mở khóa thêm điều gì.</p>
@@ -617,17 +617,19 @@ const contact = {
   desc: 'Liên hệ Nguyễn Minh Thắng: email, LinkedIn, đặt lịch khai vấn, nhận hồ sơ năng lực.',
   active: 'lien-he',
   body: `
-${pageHero({ eyebrow: 'Kết nối với tôi', l1: 'Liên', l2: 'hệ',
+${pageHero({ eyebrow: 'Trò chuyện cùng tôi', l1: 'Liên', l2: 'hệ',
   intro: 'Anh chị muốn trao đổi về một chương trình cho đội ngũ, một buổi chia sẻ, hay đơn giản là kết nối và học hỏi cùng nhau, cứ nhắn cho tôi.',
-  buttons: `<a class="btn btn-o" href="#ho-so">Nhận hồ sơ năng lực</a>`, img: 'tach-nen-chap-tay.webp', alt: 'Nguyễn Minh Thắng', w: 591, h: 1300, oneLine: true })}
+  buttons: `<a class="btn btn-o" href="#ho-so">Nhận hồ sơ năng lực</a><a class="btn btn-w" href="#cam-on" data-open="cam-on">Mời Thắng một ly cà phê</a>`, img: 'tach-nen-chap-tay.webp', alt: 'Nguyễn Minh Thắng', w: 591, h: 1300, oneLine: true })}
 
 <section class="band band-cream"><div class="col narrow stack g28">
+  <div class="head-row rv"><h2 class="mid2">Kết nối <span>với tôi</span></h2></div>
   <div class="ways rv">
     <div><small>Email</small><div class="copy"><code id="mail">${C.email}</code><button type="button" class="mini" data-copy="mail">Chép</button></div></div>
     <div><small>LinkedIn</small><b><a href="${C.linkedin}" target="_blank" rel="noopener">${C.linkedinText}</a></b></div>
     <div><small>Fanpage Facebook</small><b><a href="${C.fanpage}" target="_blank" rel="noopener">Theo dõi trên Facebook ↗</a></b></div>
     <div><small>Nhóm cộng đồng Zalo</small><b><a href="${C.zalo}" target="_blank" rel="noopener">Tham gia nhóm Zalo ↗</a></b></div>
   </div>
+  <p class="hero-note quote-big rv">Mỗi người ta gặp đều để lại một điều gì đó: một cách nghĩ mới, một góc nhìn khác, hoặc một lý do để ta bước tiếp.<span class="by">Minh Thắng</span></p>
   ${cafeBox}
   <div class="profile-box rv" id="ho-so">
     <h2>Nhận hồ sơ <span>năng lực</span></h2>

@@ -340,6 +340,8 @@ details p{color:var(--body);font-size:16px}
 .ways b{font-size:18px;color:var(--navy);word-break:break-word}
 .ways b a{color:var(--navy)}
 @media (max-width:620px){.ways{grid-template-columns:1fr}}
+.hero-note.quote-big{font-size:20px;max-width:none;color:var(--ink)}
+.cafe{scroll-margin-top:80px}
 /* Mời cà phê (thẻ bấm mới mở) */
 .cafe{background:#fff;border:1px solid var(--line);border-radius:16px}
 .cafe summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:16px}
